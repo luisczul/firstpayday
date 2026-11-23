@@ -219,7 +219,6 @@ export const en: MarketingDict = {
     },
   ],
   legal: {
-    draft: "DRAFT: placeholder text to be reviewed by a lawyer before launch.",
     updated: "Last updated {date}",
     controlling: "",
     termsTitle: "Terms of Service",

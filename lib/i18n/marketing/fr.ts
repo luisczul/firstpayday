@@ -220,7 +220,6 @@ export const fr: MarketingDict = {
     },
   ],
   legal: {
-    draft: "ÉBAUCHE : texte provisoire qui sera révisé par un avocat avant le lancement.",
     updated: "Dernière mise à jour : {date}",
     controlling: "Cette traduction est fournie pour votre commodité. En cas de divergence, la version anglaise fait foi.",
     termsTitle: "Conditions d'utilisation",

@@ -84,7 +84,6 @@ export interface MarketingDict {
   guideUi: { questions: string; tryFree: string; moreGuides: string };
   guides: (billing: boolean) => Guide[];
   legal: {
-    draft: string;
     updated: string;
     /** Empty in English; elsewhere, one line saying the English version controls. */
     controlling: string;

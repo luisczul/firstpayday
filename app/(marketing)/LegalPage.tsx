@@ -13,7 +13,6 @@ export function LegalPage({ lang, path, title, blocks }: { lang: SiteLang; path:
     <div className="paper-texture min-h-dvh">
       <SiteHeader lang={lang} path={path} />
       <main className="mx-auto max-w-3xl px-4 py-10">
-        <p className="mb-4 rounded-xl bg-gold/40 px-4 py-3 text-sm font-bold">{t.draft}</p>
         <h1 className="font-display text-4xl font-bold">{title}</h1>
         <p className="mt-1 text-sm text-ink-soft">{fill(t.updated, { date: updated })}</p>
         {t.controlling ? <p className="mt-3 rounded-xl bg-card px-4 py-3 text-sm text-ink-soft ring-1 ring-line">{t.controlling}</p> : null}

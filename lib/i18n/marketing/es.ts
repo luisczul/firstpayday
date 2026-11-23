@@ -220,7 +220,6 @@ export const es: MarketingDict = {
     },
   ],
   legal: {
-    draft: "BORRADOR: texto provisional que un abogado revisará antes del lanzamiento.",
     updated: "Última actualización: {date}",
     controlling: "Esta traducción se ofrece por conveniencia. En caso de discrepancia, prevalece la versión en inglés.",
     termsTitle: "Términos del servicio",

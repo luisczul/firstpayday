@@ -221,7 +221,6 @@ export const pt: MarketingDict = {
     },
   ],
   legal: {
-    draft: "RASCUNHO: texto provisório que será revisado por um advogado antes do lançamento.",
     updated: "Última atualização: {date}",
     controlling: "Esta tradução é oferecida por conveniência. Em caso de divergência, prevalece a versão em inglês.",
     termsTitle: "Termos de Serviço",
