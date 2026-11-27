@@ -1,6 +1,6 @@
 import { storeCopy, storeUrl, type Store } from "@/lib/stores";
 
-// Icon paths: Simple Icons (CC0). The Play mark is split in four for its colors.
+// Small store marks for the app banner (Simple Icons, CC0). The Play mark is split in four for its colors.
 export function AppleMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden className={className} fill="currentColor">
@@ -20,26 +20,22 @@ export function PlayMark({ className }: { className?: string }) {
   );
 }
 
-/** One black store badge ("Download on the App Store" / "GET IT ON Google Play"). */
+const LANGS = ["en", "fr", "es", "pt"];
+
+/**
+ * One official store badge (Apple's SVG, Google's PNG, both in the page's language;
+ * public/badges, made by scripts/prepare-store-badges.mjs). Same height for both, as the guidelines ask.
+ */
 export function StoreBadge({ store, lang, size = "md" }: { store: Store; lang?: string; size?: "sm" | "md" | "lg" }) {
-  const [small, big] = storeCopy(lang)[store];
-  const box = { sm: "h-10 gap-2 px-3", md: "h-12 gap-2.5 px-4", lg: "h-14 gap-3 px-5" }[size];
-  const icon = { sm: "h-5 w-5", md: "h-6 w-6", lg: "h-7 w-7" }[size];
-  const bigText = { sm: "text-base", md: "text-lg", lg: "text-xl" }[size];
+  const l = lang && LANGS.includes(lang) ? lang : "en";
+  const [small, big] = storeCopy(l)[store];
+  const alt = `${small} ${big}`.replace("' ", "'");
+  const src = store === "apple" ? `/badges/app-store-${l}.svg` : `/badges/google-play-${l}.png`;
+  const height = { sm: 40, md: 48, lg: 56 }[size];
   return (
-    <a
-      href={storeUrl(store)}
-      target="_blank"
-      rel="noopener"
-      aria-label={`${small} ${big}`.replace("' ", "'")}
-      data-store={store}
-      className={`inline-flex shrink-0 items-center rounded-xl bg-black text-white ring-1 ring-white/25 transition hover:bg-neutral-800 ${box}`}
-    >
-      {store === "apple" ? <AppleMark className={icon} /> : <PlayMark className={icon} />}
-      <span className="flex flex-col items-start leading-none">
-        <span className={`font-semibold ${store === "google" ? "text-[0.6rem] tracking-wide" : "text-[0.65rem]"}`}>{small}</span>
-        <span className={`mt-0.5 font-bold tracking-tight ${bigText}`}>{big}</span>
-      </span>
+    <a href={storeUrl(store)} target="_blank" rel="noopener" data-store={store} className="inline-block shrink-0 transition hover:opacity-85">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={src} alt={alt} style={{ height }} className="block w-auto" />
     </a>
   );
 }

@@ -1,5 +1,5 @@
 // "Get the app" block with the App Store / Google Play badges, for email footers.
-// PNGs (email clients don't render SVG) live in public/badges, made by scripts/render-store-badges.mjs.
+// Official badges as PNG (email clients don't render SVG), in public/badges, made by scripts/prepare-store-badges.mjs.
 import { brand } from "@/lib/brand";
 import { APP_STORE_URL, PLAY_STORE_URL, storeCopy } from "@/lib/stores";
 
@@ -15,8 +15,8 @@ export function storeBadgesHtml(locale?: string): string {
   return (
     `<div style="text-align:center;margin-top:20px">` +
     `<p style="font-size:14px;font-weight:800;color:#3B2418;margin:0 0 8px">${t.getApp}</p>` +
-    badge(APP_STORE_URL, "app-store", `${t.apple[0]} ${t.apple[1]}`.replace("' ", "'"), lang === "fr" ? 147 : 140) +
-    badge(PLAY_STORE_URL, "google-play", `${t.google[0]} ${t.google[1]}`, 157) +
+    badge(APP_STORE_URL, "app-store", `${t.apple[0]} ${t.apple[1]}`.replace("' ", "'"), lang === "fr" ? 127 : 120) +
+    badge(PLAY_STORE_URL, "google-play", `${t.google[0]} ${t.google[1]}`, lang === "en" ? 134 : 135) +
     `</div>`
   );
 }
