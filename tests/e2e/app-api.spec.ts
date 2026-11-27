@@ -110,6 +110,8 @@ test("me before and after onboarding (onboarding happens in the web view)", asyn
   await page.goto("/admin/chores");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByRole("button", { name: "Download app" })).toHaveCount(0);
+  await expect(page.getByTestId("app-banner")).toHaveCount(0);
+  await expect(page.getByTestId("store-badges")).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Admin" })).toHaveCount(0);
   await expect(page.getByRole("button", { name: "Log out" })).toHaveCount(0);
   await ctx.close();

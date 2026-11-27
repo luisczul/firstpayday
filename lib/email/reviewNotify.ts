@@ -113,7 +113,7 @@ async function run(householdId: string, submissionId: string) {
 
       // Dev convenience (never in production: the link is a login token).
       if (isDev) console.info(`[review email] to=${email} subject="${content.subject}" link=${reviewUrl}`);
-      const ok = await sendEmail({ to: email, subject: content.subject, html: emailLayout(content.title, content.bodyHtml) });
+      const ok = await sendEmail({ to: email, subject: content.subject, html: emailLayout(content.title, content.bodyHtml, locale) });
       if (ok) {
         // Counted in the weekly parent report ("what we sent you").
         const { error: logError } = await admin

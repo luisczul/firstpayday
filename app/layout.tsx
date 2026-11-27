@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { brand } from "@/lib/brand";
 import { appUrl } from "@/lib/env";
+import { APP_STORE_ID } from "@/lib/stores";
 import { marketing } from "@/lib/i18n/marketing";
 import { getSiteLang } from "@/lib/i18n/marketing/server";
 import { NativePullGuard } from "@/components/app/NativePullGuard";
@@ -37,6 +38,8 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: brand.name,
     appleWebApp: { capable: true, title: brand.name, statusBarStyle: "default" },
     icons: { icon: "/icons/192", apple: "/icons/180" },
+    // Safari's Smart App Banner on iPhone/iPad (the kids' board turns it off, see app/kids/layout.tsx).
+    itunes: { appId: APP_STORE_ID },
   };
 }
 

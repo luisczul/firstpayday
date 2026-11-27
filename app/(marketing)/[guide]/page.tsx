@@ -1,3 +1,4 @@
+import { StoreBadges } from "@/components/StoreBadges";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -77,6 +78,7 @@ export default async function GuidePage({ params }: { params: Promise<{ guide: s
         <div className="my-12 rounded-[2rem] bg-maple px-6 py-10 text-center text-white">
           <p className="font-display text-3xl font-bold">{m.guideUi.tryFree}</p>
           <Link href={authHref(lang, "/signup")} className="mt-5 inline-block rounded-full bg-gold px-7 py-3 font-black text-ink">{m.nav.startFree}</Link>
+          <StoreBadges lang={lang} className="mt-5 justify-center" />
         </div>
 
         <nav aria-label={m.guideUi.moreGuides} className="flex flex-col gap-2">

@@ -85,5 +85,5 @@ async function emailOwnersPaymentFailed(subscriptionId: string) {
   ).filter((e): e is string => Boolean(e));
   if (!emails.length) return;
   const mail = paymentFailedEmail({ locale: asLocale(home?.locale), brand: brand.name, billingUrl: `${appUrl()}/admin/settings/billing` });
-  await sendEmail({ to: emails, subject: mail.subject, html: emailLayout(mail.title, mail.body) });
+  await sendEmail({ to: emails, subject: mail.subject, html: emailLayout(mail.title, mail.body, asLocale(home?.locale)) });
 }

@@ -1,7 +1,9 @@
 "use client";
 
 import { ParentLocaleProvider } from "@/lib/i18n/parent/client";
+import { AppBanner } from "@/components/AppBanner";
 import { InstallApp } from "@/components/InstallApp";
+import { StoreBadgesOutsideApp } from "@/components/StoreBadgesOutsideApp";
 import { parentT } from "@/lib/i18n/parent";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -138,6 +140,7 @@ export function AdminShell(props: {
           ))}
         </nav>
         <div className="mt-auto flex flex-col gap-2 px-1">
+          {!props.onKiosk ? <StoreBadgesOutsideApp lang={props.locale} heading className="mb-2 px-2" /> : null}
           {props.platformHref ? (
             <a href={props.platformHref} data-testid="platform-shortcut" className="flex min-h-10 items-center gap-2 rounded-xl bg-ink px-3 text-sm font-bold text-paper hover:opacity-90">
               🛠️ Control panel
@@ -166,6 +169,7 @@ export function AdminShell(props: {
       )}
 
       <div className={`flex min-w-0 flex-1 flex-col ${props.embedded ? "" : "pb-24 md:pb-0"}`}>
+        {props.embedded || props.onKiosk ? null : <AppBanner lang={props.locale} />}
         {/* Top bar */}
         {props.embedded ? null : (
         <header className="sticky top-0 z-30 flex items-center gap-2 border-b border-line bg-paper/90 px-4 py-2.5 backdrop-blur">

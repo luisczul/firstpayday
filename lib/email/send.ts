@@ -1,5 +1,6 @@
 import "server-only";
 import { brand } from "@/lib/brand";
+import { storeBadgesHtml } from "./storeBadges";
 
 /**
  * Transactional email via Resend's HTTP API. Without RESEND_API_KEY this is a
@@ -34,12 +35,14 @@ export async function sendEmail(input: { to: string | string[]; subject: string;
   }
 }
 
-export function emailLayout(title: string, body: string): string {
+/** Every email: brand, a card with the content, the store badges, the legal name. `locale` picks the badges' language; `false` leaves them out (internal mail). */
+export function emailLayout(title: string, body: string, locale?: string | false): string {
   return `<!doctype html><html><body style="margin:0;background:#FBF3E4;font-family:Nunito,Arial,sans-serif;color:#3B2418">
 <div style="max-width:520px;margin:0 auto;padding:32px 20px">
 <div style="font-size:22px;font-weight:800;color:#B8431F;margin-bottom:16px">${brand.name}</div>
 <div style="background:#FFFAF1;border-radius:16px;padding:24px;border:1px solid #EAD8B8">
 <h1 style="font-size:22px;margin:0 0 12px">${title}</h1>${body}</div>
+${locale === false ? "" : storeBadgesHtml(locale)}
 <p style="font-size:12px;color:#7A5A48;margin-top:16px">${brand.legalEntityName}</p></div></body></html>`;
 }
 

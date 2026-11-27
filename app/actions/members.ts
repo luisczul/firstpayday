@@ -56,7 +56,7 @@ export async function inviteMember(input: { email: string; role: "owner" | "pare
 
     const link = `${appUrl()}/invite/${token}`;
     const mail = inviteEmail({ locale: ctx.locale, home: ctx.household.name, inviter: ctx.user.email, brand: brand.name, link });
-    const sent = await sendEmail({ to: email.data, subject: mail.subject, html: emailLayout(mail.title, mail.body) });
+    const sent = await sendEmail({ to: email.data, subject: mail.subject, html: emailLayout(mail.title, mail.body, ctx.locale) });
     revalidatePath("/admin/settings/members");
     return { link, emailed: sent };
   });
@@ -88,7 +88,7 @@ export async function resendInvite(inviteId: string) {
 
     const link = `${appUrl()}/invite/${token}`;
     const mail = inviteEmail({ locale: ctx.locale, home: ctx.household.name, inviter: ctx.user.email, brand: brand.name, link });
-    const sent = await sendEmail({ to: invite.email, subject: mail.subject, html: emailLayout(mail.title, mail.body) });
+    const sent = await sendEmail({ to: invite.email, subject: mail.subject, html: emailLayout(mail.title, mail.body, ctx.locale) });
     revalidatePath("/admin/settings/members");
     return { link, emailed: sent, email: invite.email };
   });

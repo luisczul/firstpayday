@@ -1,4 +1,7 @@
+import { AppBanner } from "@/components/AppBanner";
 import { InstallApp } from "@/components/InstallApp";
+import { StoreBadges } from "@/components/StoreBadges";
+import { storeCopy } from "@/lib/stores";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { brand } from "@/lib/brand";
@@ -48,22 +51,25 @@ function LanguageMenu({ lang, path }: { lang: SiteLang; path: string }) {
 export function SiteHeader({ lang = "en", path = "/" }: { lang?: SiteLang; path?: string }) {
   const t = marketing(lang).nav;
   return (
-    <header className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-5 sm:gap-4">
-      <Link href={localePath(lang, "/")} className="flex shrink-0 items-center gap-2 font-display text-xl font-bold text-maple">
-        <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-maple text-lg text-gold">$</span>
-        <span className="hidden truncate min-[400px]:inline">{brand.name}</span>
-      </Link>
-      <nav className="ml-auto flex min-w-0 items-center gap-0.5 text-sm font-bold sm:gap-1">
-        <InstallApp lang={lang} compact />
-        <LanguageMenu lang={lang} path={path} />
-        {billingEnabled() ? <Link href={localePath(lang, "/pricing")} className="hidden rounded-lg px-3 py-2 text-ink-soft hover:text-ink sm:block">{t.pricing}</Link> : null}
-        <Link href={authHref(lang, "/login")} className="rounded-lg px-2 py-2 whitespace-nowrap text-ink-soft hover:text-ink sm:px-3">{t.login}</Link>
-        <Link href={authHref(lang, "/signup")} className="rounded-full bg-maple px-4 py-2 whitespace-nowrap text-white">
-          <span className="sm:hidden">{t.startShort}</span>
-          <span className="hidden sm:inline">{t.startFree}</span>
+    <>
+      <AppBanner lang={lang} />
+      <header className="mx-auto flex max-w-6xl items-center gap-2 px-4 py-5 sm:gap-4">
+        <Link href={localePath(lang, "/")} className="flex shrink-0 items-center gap-2 font-display text-xl font-bold text-maple">
+          <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-maple text-lg text-gold">$</span>
+          <span className="hidden truncate min-[400px]:inline">{brand.name}</span>
         </Link>
-      </nav>
-    </header>
+        <nav className="ml-auto flex min-w-0 items-center gap-0.5 text-sm font-bold sm:gap-1">
+          <InstallApp lang={lang} compact />
+          <LanguageMenu lang={lang} path={path} />
+          {billingEnabled() ? <Link href={localePath(lang, "/pricing")} className="hidden rounded-lg px-3 py-2 text-ink-soft hover:text-ink sm:block">{t.pricing}</Link> : null}
+          <Link href={authHref(lang, "/login")} className="rounded-lg px-2 py-2 whitespace-nowrap text-ink-soft hover:text-ink sm:px-3">{t.login}</Link>
+          <Link href={authHref(lang, "/signup")} className="rounded-full bg-maple px-4 py-2 whitespace-nowrap text-white">
+            <span className="sm:hidden">{t.startShort}</span>
+            <span className="hidden sm:inline">{t.startFree}</span>
+          </Link>
+        </nav>
+      </header>
+    </>
   );
 }
 
@@ -71,6 +77,10 @@ export function SiteFooter({ lang = "en", path = "/" }: { lang?: SiteLang; path?
   const t = marketing(lang).footer;
   return (
     <footer className="mt-20 border-t border-line">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-3 px-4 pt-8">
+        <span className="font-display text-lg font-bold text-ink">📲 {storeCopy(lang).getApp}</span>
+        <StoreBadges lang={lang} size="sm" />
+      </div>
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-4 px-4 pt-8 pb-4 text-sm text-ink-soft">
         <span>© {new Date().getFullYear()} {brand.legalEntityName}</span>
         <a href={`mailto:${brand.supportEmail}`} className="hover:text-ink">{brand.supportEmail}</a>

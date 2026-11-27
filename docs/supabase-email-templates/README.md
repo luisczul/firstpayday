@@ -6,3 +6,5 @@ Paste into Supabase → Authentication → Emails → Templates for the firstpay
 - Reset password: `reset_password.subject.txt` / `reset_password.html`
 
 The language comes from the user's metadata `locale`, which signup stores (en/fr/es/pt); anything else falls back to English.
+
+Each template ends with the App Store / Google Play badges (images served from https://firstpayday.app/badges/, made by `scripts/render-store-badges.mjs`). Re-paste all three after changing them.

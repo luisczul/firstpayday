@@ -1,3 +1,4 @@
+import { StoreBadgesOutsideApp } from "@/components/StoreBadgesOutsideApp";
 import Link from "next/link";
 import { Fragment, type ReactNode } from "react";
 import { brand } from "@/lib/brand";
@@ -33,6 +34,7 @@ export function AuthShell({
         </div>
         {footer ? <div className="mt-5 text-center text-sm text-ink-soft">{footer}</div> : null}
         {aside}
+        <StoreBadgesOutsideApp lang={lang} className="mt-6 text-center justify-center" />
         {path ? (
           <nav aria-label={marketing(lang).nav.language} className="mt-6 flex flex-wrap justify-center gap-x-2 text-sm text-ink-soft">
             {SITE_LANGS.map((l, i) => (

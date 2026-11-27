@@ -90,5 +90,5 @@ export function buildShareEmail(v: {
   }
 <p style="margin:20px 0"><a href="${link}" style="${BUTTON}">${c.cta}</a></p>
 <p style="font-size:12px;color:#7A5A48;margin:16px 0 0">${c.footer(name, escapeHtml(v.senderEmail))}</p>`;
-  return { subject: c.subject(v.senderName), html: emailLayout(c.title, body), link };
+  return { subject: c.subject(v.senderName), html: emailLayout(c.title, body, v.locale), link };
 }

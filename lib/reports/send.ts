@@ -102,7 +102,7 @@ async function buildFor(admin: Admin, h: HouseholdRow, now: Date) {
     hour: h.weekly_report_hour,
     appUrl: appUrl(),
   });
-  return { report, email, html: emailLayout(email.title, email.bodyHtml) };
+  return { report, email, html: emailLayout(email.title, email.bodyHtml, h.locale) };
 }
 
 /** Dev preview: the HTML a household would get right now. */

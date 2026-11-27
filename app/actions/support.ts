@@ -58,6 +58,7 @@ export async function sendSupportMessage(input: z.input<typeof SupportInput>) {
         KIND_LABEL[kind],
         `<p style="white-space:pre-wrap;font-size:16px;line-height:1.5">${esc(message)}</p>
 <p style="font-size:13px;color:#7A5A48">From ${esc(ctx.user.email)} · home “${esc(ctx.household.name)}”${page ? ` · page ${esc(page)}` : ""}<br>Reply to this email to answer them.</p>`,
+        false,
       ),
     }),
     );

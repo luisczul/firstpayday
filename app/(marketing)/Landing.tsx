@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { billingEnabled } from "@/lib/billing/plans";
+import { StoreBadges } from "@/components/StoreBadges";
 import { brand } from "@/lib/brand";
 import { authHref, fill, localePath, marketing, type SiteLang } from "@/lib/i18n/marketing";
 import { LangSuggest } from "./LangSuggest";
@@ -75,6 +76,7 @@ export function Landing({ lang = "en" }: { lang?: SiteLang }) {
               ) : null}
             </div>
             <p className="mt-3 text-sm text-ink-soft">{billing ? m.hero.notePaid : m.hero.noteFree}</p>
+            <StoreBadges lang={lang} className="mt-6" />
           </div>
           <TabletMockup lang={lang} />
         </section>
@@ -134,6 +136,7 @@ export function Landing({ lang = "en" }: { lang?: SiteLang }) {
         <section className="my-10 rounded-[2rem] bg-maple px-6 py-12 text-center text-white">
           <h2 className="font-display text-4xl font-bold">{m.closing.title}</h2>
           <Link href={signup} className="mt-6 inline-block rounded-full bg-gold px-8 py-4 text-lg font-black text-ink">{m.nav.startFree}</Link>
+          <StoreBadges lang={lang} className="mt-6 justify-center" />
           <p className="mt-3 text-sm text-white/80">{brand.name} · {billing ? m.closing.tagPaid : m.closing.tagFree}</p>
         </section>
       </main>

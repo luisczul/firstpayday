@@ -49,7 +49,7 @@ export async function GET(req: Request) {
       brandName: brand.name,
       billingUrl: `${appUrl()}/admin/settings/billing`,
     });
-    const ok = await sendEmail({ to: emails, subject: email.subject, html: emailLayout(email.title, email.bodyHtml) });
+    const ok = await sendEmail({ to: emails, subject: email.subject, html: emailLayout(email.title, email.bodyHtml, asLocale(household?.locale)) });
     if (ok) {
       sent++;
       await admin
