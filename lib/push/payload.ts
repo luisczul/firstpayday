@@ -23,6 +23,16 @@ export interface SubmissionPush {
   data: { type: "submission"; submissionId: string };
 }
 
+/** A nudge with no screen of its own: tapping it just opens the app. No badge change. */
+export interface ReminderPush {
+  title: string;
+  body: string;
+  badge?: undefined;
+  data: { type: "reminder" };
+}
+
+export type ParentPush = SubmissionPush | ReminderPush;
+
 export function buildSubmissionPush(input: {
   locale: Locale;
   kidName: string;
@@ -42,21 +52,28 @@ export function buildSubmissionPush(input: {
 }
 
 /** The APNs request body. */
-export function apnsBody(p: SubmissionPush) {
+export function apnsBody(p: ParentPush) {
   return {
-    aps: { alert: { title: p.title, body: p.body }, badge: p.badge, sound: "default", "thread-id": "approvals" },
+    aps: {
+      alert: { title: p.title, body: p.body },
+      ...(p.badge === undefined ? {} : { badge: p.badge }),
+      sound: "default",
+      "thread-id": p.data.type === "reminder" ? "reminders" : "approvals",
+    },
     ...p.data,
   };
 }
 
 /** The FCM HTTP v1 message for one token. */
-export function fcmMessage(token: string, p: SubmissionPush) {
+export function fcmMessage(token: string, p: ParentPush) {
+  const reminder = p.data.type === "reminder";
   return {
     message: {
       token,
       notification: { title: p.title, body: p.body },
-      data: { ...p.data, badge: String(p.badge) },
-      android: { priority: "HIGH", notification: { channel_id: "approvals", tag: "approvals" } },
+      data: reminder ? { ...p.data } : { ...p.data, badge: String(p.badge) },
+      // The app creates only the "approvals" channel; a reminder uses it with its own tag.
+      android: { priority: reminder ? "NORMAL" : "HIGH", notification: { channel_id: "approvals", tag: reminder ? "reminders" : "approvals" } },
     },
   };
 }

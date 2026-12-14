@@ -196,3 +196,18 @@ export async function setMyWeeklyReport(enabled: boolean) {
     revalidatePath("/admin/settings");
   });
 }
+
+/** Per-parent opt-out of the "the kids went quiet" reminders (default on). */
+export async function setMyIdleReminders(enabled: boolean) {
+  return runAction(async () => {
+    const ctx = await getParentContext();
+    if (!ctx) throw new ActionError("forbidden", "Please log in again.");
+    const { error } = await ctx.supabase
+      .from("household_members")
+      .update({ idle_reminders_enabled: z.boolean().parse(enabled) })
+      .eq("household_id", ctx.household.id)
+      .eq("user_id", ctx.user.id);
+    if (error) throw error;
+    revalidatePath("/admin/settings");
+  });
+}

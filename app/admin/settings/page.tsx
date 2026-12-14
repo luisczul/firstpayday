@@ -15,7 +15,7 @@ export default async function SettingsPage() {
   // PIN presence only (the hash itself is never readable through the API).
   const { data: me } = await createAdminClient()
     .from("household_members")
-    .select("pin_hash, review_emails_enabled, weekly_report_enabled")
+    .select("pin_hash, review_emails_enabled, weekly_report_enabled, idle_reminders_enabled")
     .eq("household_id", ctx.household.id)
     .eq("user_id", ctx.user.id)
     .single();
@@ -44,6 +44,7 @@ export default async function SettingsPage() {
         hasPin={Boolean(me?.pin_hash)}
         reviewEmails={me?.review_emails_enabled ?? true}
         weeklyReport={me?.weekly_report_enabled ?? true}
+        idleReminders={me?.idle_reminders_enabled ?? true}
         isOwner={ctx.isOwner}
         sharedHome={(parents ?? 1) > 1}
         readOnly={ctx.access !== "full"}

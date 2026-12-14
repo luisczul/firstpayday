@@ -5,7 +5,7 @@ import { CURRENCY_COPY } from "@/lib/money/currencies";
 import { useMemo, useState, useTransition } from "react";
 import { deleteHousehold, updateHouseholdSettings } from "@/app/actions/household";
 import { deleteMyAccount } from "@/app/actions/account";
-import { setMyDisplayName, setMyPin, setMyReviewEmails, setMyWeeklyReport } from "@/app/actions/members";
+import { setMyDisplayName, setMyPin, setMyIdleReminders, setMyReviewEmails, setMyWeeklyReport } from "@/app/actions/members";
 import { Alert, Button, Card, Field, Input, Select } from "@/components/ui";
 import { Stepper } from "@/components/ui/Stepper";
 import { FamilyTaxCard } from "@/components/admin/FamilyTaxCard";
@@ -35,6 +35,7 @@ export function GeneralSettings(props: {
   hasPin: boolean;
   reviewEmails: boolean;
   weeklyReport: boolean;
+  idleReminders: boolean;
   isOwner: boolean;
   /** Another parent shares this home (it stays with them when this account is deleted). */
   sharedHome?: boolean;
@@ -143,7 +144,7 @@ export function GeneralSettings(props: {
 
       <FamilyTaxCard initial={props.familyTax} currency={h.currency} locale={h.locale} readOnly={props.readOnly} />
 
-      <MeCard displayName={props.displayName} email={props.email} hasPin={props.hasPin} reviewEmails={props.reviewEmails} weeklyReport={props.weeklyReport} />
+      <MeCard displayName={props.displayName} email={props.email} hasPin={props.hasPin} reviewEmails={props.reviewEmails} weeklyReport={props.weeklyReport} idleReminders={props.idleReminders} />
 
       {props.isOwner ? <DangerZone name={props.household.name} /> : null}
 
@@ -158,17 +159,20 @@ function MeCard({
   hasPin,
   reviewEmails,
   weeklyReport,
+  idleReminders,
 }: {
   displayName: string;
   email: string;
   hasPin: boolean;
   reviewEmails: boolean;
   weeklyReport: boolean;
+  idleReminders: boolean;
 }) {
   const t = useParentT();
   const [name, setName] = useState(displayName);
   const [notify, setNotify] = useState(reviewEmails);
   const [weekly, setWeekly] = useState(weeklyReport);
+  const [idle, setIdle] = useState(idleReminders);
   const [pin, setPin] = useState("");
   const [msg, setMsg] = useState<{ tone: "good" | "bad"; text: string } | null>(null);
   const [pending, start] = useTransition();
@@ -255,6 +259,28 @@ function MeCard({
         <span>
           <span className="font-semibold">{t("b.me.weeklyLabel")}</span>
           <span className="block text-sm text-ink-soft">{t("b.me.weeklyHint")}</span>
+        </span>
+      </label>
+      <label className="mt-4 flex cursor-pointer items-start gap-3">
+        <input
+          type="checkbox"
+          className="mt-0.5 h-5 w-5 accent-maple"
+          checked={idle}
+          disabled={pending}
+          data-testid="idle-reminders-toggle"
+          onChange={(e) => {
+            const next = e.target.checked;
+            setIdle(next);
+            start(async () => {
+              const r = await setMyIdleReminders(next);
+              if (!r.ok) setIdle(!next);
+              setMsg(r.ok ? { tone: "good", text: next ? t("b.me.idleOn") : t("b.me.idleOff") } : { tone: "bad", text: r.message });
+            });
+          }}
+        />
+        <span>
+          <span className="font-semibold">{t("b.me.idleLabel")}</span>
+          <span className="block text-sm text-ink-soft">{t("b.me.idleHint")}</span>
         </span>
       </label>
       {msg ? <div className="mt-3"><Alert tone={msg.tone}>{msg.text}</Alert></div> : null}

@@ -1,7 +1,7 @@
 import "server-only";
 import { connect } from "node:http2";
 import { createSign } from "node:crypto";
-import { apnsBody, fcmMessage, type SubmissionPush } from "./payload";
+import { apnsBody, fcmMessage, type ParentPush } from "./payload";
 
 // Apple (APNs, token auth) and Google (FCM HTTP v1) senders. Each is off until its
 // credentials are in the server env; sending never throws.
@@ -35,7 +35,7 @@ function apnsConfig() {
   };
 }
 
-export async function sendApns(deviceToken: string, push: SubmissionPush): Promise<SendResult> {
+export async function sendApns(deviceToken: string, push: ParentPush): Promise<SendResult> {
   const cfg = apnsConfig();
   if (!cfg) return "off";
   try {
@@ -121,7 +121,7 @@ async function fcmAccessToken(cfg: { email: string; key: string }): Promise<stri
   return body.access_token;
 }
 
-export async function sendFcm(deviceToken: string, push: SubmissionPush): Promise<SendResult> {
+export async function sendFcm(deviceToken: string, push: ParentPush): Promise<SendResult> {
   const cfg = fcmConfig();
   if (!cfg) return "off";
   try {

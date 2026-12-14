@@ -10,13 +10,14 @@ import { parentT } from "@/lib/i18n/parent";
 import { zodErrorMessage } from "@/lib/i18n/parent/zodError";
 
 const SupportInput = z.object({
-  kind: z.enum(["feature", "bug", "question", "other"]),
-  message: z.string().trim().min(3, "b.err.tellMore").max(4000),
+  kind: z.enum(["feedback", "feature", "bug", "question", "other"]),
+  rating: z.number().int().min(1).max(5).nullable().optional(),
+  message: z.string().trim().max(4000),
   page: z.string().max(300).nullable().optional(),
   userAgent: z.string().max(400).nullable().optional(),
 });
 
-const KIND_LABEL = { feature: "💡 Feature request", bug: "🐞 Bug", question: "❓ Question", other: "💬 Other" } as const;
+const KIND_LABEL = { feedback: "⭐ Feedback", feature: "💡 Feature request", bug: "🐞 Bug", question: "❓ Question", other: "💬 Other" } as const;
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -26,7 +27,11 @@ export async function sendSupportMessage(input: z.input<typeof SupportInput>) {
     const ctx = await requireParent();
     const parsed = SupportInput.safeParse(input);
     if (!parsed.success) throw new ActionError("invalid", zodErrorMessage(ctx.locale, parsed.error.issues));
-    const { kind, message, page, userAgent } = parsed.data;
+    const { kind, page, userAgent } = parsed.data;
+    // Only general feedback carries a rating, and with a rating the words are optional.
+    const rating = kind === "feedback" ? (parsed.data.rating ?? null) : null;
+    const message = parsed.data.message || (rating ? "(rating only)" : "");
+    if (message.length < 3) throw new ActionError("invalid", parentT(ctx.locale)("b.err.tellMore"));
 
     const since = new Date(Date.now() - 3_600_000).toISOString();
     const { count } = await ctx.supabase
@@ -41,6 +46,7 @@ export async function sendSupportMessage(input: z.input<typeof SupportInput>) {
       user_id: ctx.user.id,
       email: ctx.user.email,
       kind,
+      rating,
       message,
       page: page ?? null,
       user_agent: userAgent ?? null,
@@ -53,15 +59,30 @@ export async function sendSupportMessage(input: z.input<typeof SupportInput>) {
       sendEmail({
       to: brand.supportEmail,
       replyTo: ctx.user.email,
-      subject: `${KIND_LABEL[kind]} from ${ctx.household.name}`,
+      subject: `${KIND_LABEL[kind]}${rating ? ` ${rating}/5` : ""} from ${ctx.household.name}`,
       html: emailLayout(
         KIND_LABEL[kind],
-        `<p style="white-space:pre-wrap;font-size:16px;line-height:1.5">${esc(message)}</p>
+        `${rating ? `<p style="font-size:24px;margin:0 0 8px">${"★".repeat(rating)}${"☆".repeat(5 - rating)} (${rating}/5)</p>` : ""}<p style="white-space:pre-wrap;font-size:16px;line-height:1.5">${esc(message)}</p>
 <p style="font-size:13px;color:#7A5A48">From ${esc(ctx.user.email)} · home “${esc(ctx.household.name)}”${page ? ` · page ${esc(page)}` : ""}<br>Reply to this email to answer them.</p>`,
         false,
       ),
     }),
     );
     revalidatePath("/admin/support");
+    revalidatePath("/admin/approvals");
+  });
+}
+
+/** "Not now" on the feedback card: hide it for this parent for a while. */
+export async function dismissFeedbackPrompt() {
+  return runAction(async () => {
+    const ctx = await requireParent();
+    const { error } = await ctx.supabase
+      .from("household_members")
+      .update({ feedback_prompt_dismissed_at: new Date().toISOString() })
+      .eq("household_id", ctx.household.id)
+      .eq("user_id", ctx.user.id);
+    if (error) throw error;
+    revalidatePath("/admin/approvals");
   });
 }

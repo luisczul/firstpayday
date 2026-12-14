@@ -28,3 +28,11 @@ describe("submission push", () => {
     });
   });
 });
+
+describe("reminder push", () => {
+  it("leaves the badge alone and uses its own thread", () => {
+    const p = { title: "T", body: "B", data: { type: "reminder" as const } };
+    expect(apnsBody(p)).toEqual({ aps: { alert: { title: "T", body: "B" }, sound: "default", "thread-id": "reminders" }, type: "reminder" });
+    expect(fcmMessage("tok", p).message.data).toEqual({ type: "reminder" });
+  });
+});

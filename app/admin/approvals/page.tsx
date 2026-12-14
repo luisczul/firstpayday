@@ -7,6 +7,8 @@ import { isActiveAt } from "@/lib/money/promotions";
 import { ApprovalQueue, type QueueItem } from "./ApprovalQueue";
 import { RecentApprovals, type ApprovedItem } from "./RecentApprovals";
 import { parentT } from "@/lib/i18n/parent";
+import { shouldAskForFeedback } from "@/lib/feedback";
+import { FeedbackPrompt } from "./FeedbackPrompt";
 
 export async function generateMetadata() {
   const ctx = await getParentContext();
@@ -37,6 +39,28 @@ export default async function ApprovalsPage() {
   // Promotions that were live when a waiting chore was submitted (paid on approval).
   const earliest = data?.[0]?.submitted_at;
   const promos = earliest ? await loadPromotions(ctx.supabase, ctx.household.id, { endedAfter: new Date(earliest) }) : [];
+
+  const [{ data: me }, { data: lastFeedback }] = await Promise.all([
+    ctx.supabase
+      .from("household_members")
+      .select("feedback_prompt_dismissed_at")
+      .eq("household_id", ctx.household.id)
+      .eq("user_id", ctx.user.id)
+      .maybeSingle(),
+    ctx.supabase
+      .from("support_messages")
+      .select("created_at")
+      .eq("user_id", ctx.user.id)
+      .eq("kind", "feedback")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle(),
+  ]);
+  const askFeedback = shouldAskForFeedback({
+    householdCreatedAt: ctx.household.created_at,
+    dismissedAt: me?.feedback_prompt_dismissed_at ?? null,
+    lastFeedbackAt: lastFeedback?.created_at ?? null,
+  });
 
   const avatars = await signedAvatarMap(ctx.supabase, [...(data ?? []), ...(approved ?? [])].map((s) => s.kids?.avatar_path));
   const recent: ApprovedItem[] = (approved ?? []).map((s) => ({
@@ -77,6 +101,7 @@ export default async function ApprovalsPage() {
         title={t("a.appr.title")}
         subtitle={items.length ? t("a.appr.waiting", { n: items.length }) : undefined}
       />
+      {askFeedback ? <FeedbackPrompt /> : null}
       <ApprovalQueue
         items={items}
         currency={ctx.household.currency}

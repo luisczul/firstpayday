@@ -281,13 +281,13 @@ isOneToOne: false
                   ]
                 },"household_members": {
                   Row: {
-                    "created_at": string,"display_name": string | null,"household_id": string,"pin_failed_attempts": number,"pin_hash": string | null,"pin_locked_until": string | null,"review_email_sent_at": string | null,"review_emails_enabled": boolean,"role": string,"user_id": string,"weekly_report_enabled": boolean
+                    "created_at": string,"display_name": string | null,"feedback_prompt_dismissed_at": string | null,"household_id": string,"idle_reminders_enabled": boolean,"pin_failed_attempts": number,"pin_hash": string | null,"pin_locked_until": string | null,"review_email_sent_at": string | null,"review_emails_enabled": boolean,"role": string,"user_id": string,"weekly_report_enabled": boolean
                   }
                   Insert: {
-                    "created_at"?: string,"display_name"?: string | null,"household_id": string,"pin_failed_attempts"?: number,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"review_email_sent_at"?: string | null,"review_emails_enabled"?: boolean,"role": string,"user_id": string,"weekly_report_enabled"?: boolean
+                    "created_at"?: string,"display_name"?: string | null,"feedback_prompt_dismissed_at"?: string | null,"household_id": string,"idle_reminders_enabled"?: boolean,"pin_failed_attempts"?: number,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"review_email_sent_at"?: string | null,"review_emails_enabled"?: boolean,"role": string,"user_id": string,"weekly_report_enabled"?: boolean
                   }
                   Update: {
-                    "created_at"?: string,"display_name"?: string | null,"household_id"?: string,"pin_failed_attempts"?: number,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"review_email_sent_at"?: string | null,"review_emails_enabled"?: boolean,"role"?: string,"user_id"?: string,"weekly_report_enabled"?: boolean
+                    "created_at"?: string,"display_name"?: string | null,"feedback_prompt_dismissed_at"?: string | null,"household_id"?: string,"idle_reminders_enabled"?: boolean,"pin_failed_attempts"?: number,"pin_hash"?: string | null,"pin_locked_until"?: string | null,"review_email_sent_at"?: string | null,"review_emails_enabled"?: boolean,"role"?: string,"user_id"?: string,"weekly_report_enabled"?: boolean
                   }
                   Relationships: [
                     {
@@ -300,13 +300,13 @@ isOneToOne: false
                   ]
                 },"households": {
                   Row: {
-                    "admin_timeout_minutes": number,"created_at": string,"created_by": string | null,"currency": string,"id": string,"kid_idle_seconds": number,"last_activity_at": string,"locale": string,"name": string,"savings_match_percent": number,"tax_enabled": boolean,"tax_percent": number,"theme": string,"timezone": string,"week_starts_on": number,"weekly_report_dow": number,"weekly_report_hour": number,"weekly_report_last_sent_at": string | null
+                    "admin_timeout_minutes": number,"created_at": string,"created_by": string | null,"currency": string,"id": string,"idle_reminder_anchor": string | null,"idle_reminder_stage": number,"kid_idle_seconds": number,"last_activity_at": string,"locale": string,"name": string,"savings_match_percent": number,"tax_enabled": boolean,"tax_percent": number,"theme": string,"timezone": string,"week_starts_on": number,"weekly_report_dow": number,"weekly_report_hour": number,"weekly_report_last_sent_at": string | null
                   }
                   Insert: {
-                    "admin_timeout_minutes"?: number,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"kid_idle_seconds"?: number,"last_activity_at"?: string,"locale"?: string,"name": string,"savings_match_percent"?: number,"tax_enabled"?: boolean,"tax_percent"?: number,"theme"?: string,"timezone"?: string,"week_starts_on"?: number,"weekly_report_dow"?: number,"weekly_report_hour"?: number,"weekly_report_last_sent_at"?: string | null
+                    "admin_timeout_minutes"?: number,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"idle_reminder_anchor"?: string | null,"idle_reminder_stage"?: number,"kid_idle_seconds"?: number,"last_activity_at"?: string,"locale"?: string,"name": string,"savings_match_percent"?: number,"tax_enabled"?: boolean,"tax_percent"?: number,"theme"?: string,"timezone"?: string,"week_starts_on"?: number,"weekly_report_dow"?: number,"weekly_report_hour"?: number,"weekly_report_last_sent_at"?: string | null
                   }
                   Update: {
-                    "admin_timeout_minutes"?: number,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"kid_idle_seconds"?: number,"last_activity_at"?: string,"locale"?: string,"name"?: string,"savings_match_percent"?: number,"tax_enabled"?: boolean,"tax_percent"?: number,"theme"?: string,"timezone"?: string,"week_starts_on"?: number,"weekly_report_dow"?: number,"weekly_report_hour"?: number,"weekly_report_last_sent_at"?: string | null
+                    "admin_timeout_minutes"?: number,"created_at"?: string,"created_by"?: string | null,"currency"?: string,"id"?: string,"idle_reminder_anchor"?: string | null,"idle_reminder_stage"?: number,"kid_idle_seconds"?: number,"last_activity_at"?: string,"locale"?: string,"name"?: string,"savings_match_percent"?: number,"tax_enabled"?: boolean,"tax_percent"?: number,"theme"?: string,"timezone"?: string,"week_starts_on"?: number,"weekly_report_dow"?: number,"weekly_report_hour"?: number,"weekly_report_last_sent_at"?: string | null
                   }
                   Relationships: [
                     
@@ -569,13 +569,13 @@ isOneToOne: true
                   ]
                 },"support_messages": {
                   Row: {
-                    "created_at": string,"email": string | null,"household_id": string | null,"id": string,"kind": string,"message": string,"page": string | null,"status": string,"user_agent": string | null,"user_id": string | null
+                    "created_at": string,"email": string | null,"household_id": string | null,"id": string,"kind": string,"message": string,"page": string | null,"rating": number | null,"status": string,"user_agent": string | null,"user_id": string | null
                   }
                   Insert: {
-                    "created_at"?: string,"email"?: string | null,"household_id"?: string | null,"id"?: string,"kind": string,"message": string,"page"?: string | null,"status"?: string,"user_agent"?: string | null,"user_id"?: string | null
+                    "created_at"?: string,"email"?: string | null,"household_id"?: string | null,"id"?: string,"kind": string,"message": string,"page"?: string | null,"rating"?: number | null,"status"?: string,"user_agent"?: string | null,"user_id"?: string | null
                   }
                   Update: {
-                    "created_at"?: string,"email"?: string | null,"household_id"?: string | null,"id"?: string,"kind"?: string,"message"?: string,"page"?: string | null,"status"?: string,"user_agent"?: string | null,"user_id"?: string | null
+                    "created_at"?: string,"email"?: string | null,"household_id"?: string | null,"id"?: string,"kind"?: string,"message"?: string,"page"?: string | null,"rating"?: number | null,"status"?: string,"user_agent"?: string | null,"user_id"?: string | null
                   }
                   Relationships: [
                     {
