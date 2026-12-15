@@ -72,11 +72,14 @@ test("categories filter the board; Camila sees French", async () => {
 
   // Price sort: cheapest first, then biggest first, across the whole grid (routines included).
   const regular = kid.locator("main section", { has: kid.getByRole("heading", { name: /^Ready to do/ }) });
-  const firstPrice = async () => Number((await regular.getByRole("button").first().innerText()).match(/\$(\d+(?:\.\d+)?)/)![1]);
+  const priceOf = (text: string) => Number(text.match(/\$(\d+(?:\.\d+)?)/)![1]);
+  const firstPrice = async () => priceOf(await regular.getByRole("button").first().innerText());
+  // Compare with what's on the board today: seasonal chores (the $5 summer wrap-up) come and go.
+  const prices = (await regular.getByRole("button").allInnerTexts()).map(priceOf);
   await kid.getByRole("button", { name: "Sort by price" }).click();
-  expect(await firstPrice()).toBe(0.1); // a routine
+  await expect.poll(firstPrice).toBe(Math.min(...prices)); // a routine
   await kid.getByRole("button", { name: "Sort by price" }).click();
-  expect(await firstPrice()).toBe(5);
+  await expect.poll(firstPrice).toBe(Math.max(...prices)); // wait for the re-render, not the old order
   await kid.waitForTimeout(1500);
   await kid.screenshot({ path: "test-results/shots/kid-board.png" });
   await kid.getByRole("button", { name: "Sort by price" }).click();
