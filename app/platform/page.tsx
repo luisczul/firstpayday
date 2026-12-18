@@ -4,6 +4,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { mrrCents, PLAN_NAMES, type PlanId } from "@/lib/billing/plans";
 import { formatMoney } from "@/lib/money/format";
 import { brand } from "@/lib/brand";
+import { isTestMessage } from "@/lib/feedback";
 import { Badge, Card } from "@/components/ui";
 import { HouseholdActions } from "./HouseholdActions";
 
@@ -14,12 +15,13 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
   await requirePlatformAdmin();
   const { q, view } = await searchParams;
   const admin = createAdminClient();
-  const [{ data: households }, { data: subs }, { data: kids }, { data: owners }, { data: audit }] = await Promise.all([
+  const [{ data: households }, { data: subs }, { data: kids }, { data: owners }, { data: audit }, { data: newMessages }] = await Promise.all([
     admin.from("households").select("id, name, created_at, last_activity_at, timezone, currency, locale").order("created_at", { ascending: false }),
     admin.from("subscriptions").select("*"),
     admin.from("kids").select("household_id").is("archived_at", null),
     admin.from("household_members").select("household_id, user_id").eq("role", "owner"),
     admin.from("audit_log").select("*").order("created_at", { ascending: false }).limit(20),
+    admin.from("support_messages").select("email").eq("status", "new"),
   ]);
 
   // Owner emails (auth.users) — fine at small scale; paginate listUsers later if needed.
@@ -46,6 +48,7 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
     const needle = q.toLowerCase();
     return h.name.toLowerCase().includes(needle) || (ownerEmail.get(h.id) ?? "").toLowerCase().includes(needle);
   });
+  const newInbox = (newMessages ?? []).filter((m) => !isTestMessage(m.email)).length;
   const viewing = view ? (households ?? []).find((h) => h.id === view) : null;
   const stripeBase = process.env.STRIPE_SECRET_KEY?.startsWith("sk_live_") ? "https://dashboard.stripe.com" : "https://dashboard.stripe.com/test";
   const money = (c: number) => formatMoney(c, "CAD", "en");
@@ -55,7 +58,12 @@ export default async function PlatformPage({ searchParams }: { searchParams: Pro
     <main className="mx-auto max-w-7xl px-4 py-8">
       <div className="mb-6 flex items-center justify-between">
         <h1 className="font-display text-3xl font-bold">{brand.name} · Platform</h1>
-        <Link href="/admin" className="font-bold text-maple">← My household</Link>
+        <div className="flex items-center gap-5">
+          <Link href="/platform/support" className="font-bold text-maple">
+            Support inbox{newInbox ? ` (${newInbox} new)` : ""}
+          </Link>
+          <Link href="/admin" className="font-bold text-maple">← My household</Link>
+        </div>
       </div>
 
       <div className="mb-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">

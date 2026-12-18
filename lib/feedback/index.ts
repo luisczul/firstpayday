@@ -21,3 +21,11 @@ export function shouldAskForFeedback(input: {
   if (input.lastFeedbackAt && now - new Date(input.lastFeedbackAt).getTime() < 90 * DAY) return false;
   return true;
 }
+
+/**
+ * Messages written by the automated end-to-end tests, which run against production with
+ * throwaway accounts on the reserved example.test domain. The owner's inbox hides them by default.
+ */
+export function isTestMessage(email: string | null | undefined): boolean {
+  return /@example\.test$/i.test((email ?? "").trim());
+}

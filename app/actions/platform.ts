@@ -40,3 +40,18 @@ export async function extendTrial(householdId: string, days: 7 | 14) {
   await audit(me.userId, "trial.extend", id, { days: n, trial_ends_at: ends, before: sub.trial_ends_at });
   revalidatePath("/platform");
 }
+
+/** The owner triages a parent's message in the support inbox: new, read or done. */
+export async function setSupportStatus(messageId: string, status: "new" | "read" | "done") {
+  const me = await requirePlatformAdmin();
+  const id = z.uuid().parse(messageId);
+  const next = z.enum(["new", "read", "done"]).parse(status);
+  const admin = createAdminClient();
+  const { data: before, error: readError } = await admin.from("support_messages").select("status, household_id").eq("id", id).single();
+  if (readError) throw readError;
+  const { error } = await admin.from("support_messages").update({ status: next }).eq("id", id);
+  if (error) throw error;
+  await admin.from("audit_log").insert({ actor: me.userId, action: "support.set_status", household_id: before.household_id, details: { message_id: id, before: before.status, status: next } });
+  revalidatePath("/platform");
+  revalidatePath("/platform/support");
+}
