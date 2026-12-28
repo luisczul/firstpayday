@@ -283,7 +283,7 @@ export const pt: MarketingDict = {
         ] },
       { p: "Essas empresas tratam os dados apenas para nos prestar o serviço. Algumas ficam fora do Canadá (principalmente nos Estados Unidos), então seus dados podem ser tratados lá." },
       { h: "Sem anúncios, sem venda" },
-      { p: "Não mostramos publicidade, não vendemos nem alugamos dados e não usamos cookies de análise ou de anúncios. Os únicos cookies são os necessários para você entrar e para manter o tablet conectado." },
+      { p: "Não mostramos publicidade e não vendemos nem alugamos dados. As páginas públicas do nosso site (início, preços, guias e estas páginas legais) carregam o Google Tag Manager para medir as visitas, o que pode gravar cookies de análise. Não o adicionamos ao app dos pais, ao quadro das crianças nem aos apps móveis: neles, os únicos cookies são os necessários para você entrar e para manter o tablet conectado." },
       { h: "Seu controle" },
       { p: `Os pais podem exportar o histórico em CSV e apagar a casa inteira (cada filho, foto e registro) nas Configurações quando quiserem.${billing ? " Cancelar uma assinatura nunca apaga dados; casas canceladas e inativas podem ser removidas após 12 meses, com um aviso por e-mail 30 dias antes." : ""}` },
       { h: "Contato" },

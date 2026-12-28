@@ -282,7 +282,7 @@ export const fr: MarketingDict = {
         ] },
       { p: "Ces entreprises traitent les données uniquement pour nous fournir le service. Certaines sont situées hors du Canada (surtout aux États-Unis), vos données peuvent donc y être traitées." },
       { h: "Pas de pub, aucune vente" },
-      { p: "Nous n'affichons aucune publicité, nous ne vendons ni ne louons de données, et nous n'utilisons aucun témoin d'analyse ou publicitaire. Les seuls témoins sont ceux qui servent à vous connecter et à garder la tablette connectée." },
+      { p: "Nous n'affichons aucune publicité et nous ne vendons ni ne louons de données. Les pages publiques de notre site (accueil, tarifs, guides et ces pages légales) chargent Google Tag Manager pour mesurer les visites, ce qui peut déposer des témoins d'analyse. Nous ne l'ajoutons pas à l'application des parents, au tableau des enfants ni aux applications mobiles : là, les seuls témoins sont ceux qui servent à vous connecter et à garder la tablette connectée." },
       { h: "Votre contrôle" },
       { p: `Les parents peuvent exporter leur historique en CSV et supprimer tout le foyer (chaque enfant, photo et enregistrement) depuis les Paramètres en tout temps.${billing ? " L'annulation d'un abonnement ne supprime jamais de données; les foyers annulés et inactifs peuvent être supprimés après 12 mois, avec un avertissement par courriel 30 jours avant." : ""}` },
       { h: "Nous joindre" },

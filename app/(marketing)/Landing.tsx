@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { billingEnabled } from "@/lib/billing/plans";
 import { StoreBadges } from "@/components/StoreBadges";
+import { TagManager } from "@/components/TagManager";
 import { brand } from "@/lib/brand";
 import { authHref, fill, localePath, marketing, type SiteLang } from "@/lib/i18n/marketing";
 import { LangSuggest } from "./LangSuggest";
@@ -60,6 +61,7 @@ export function Landing({ lang = "en" }: { lang?: SiteLang }) {
   return (
     <div className="paper-texture min-h-dvh">
       <JsonLd data={landingJsonLd(lang)} />
+      <TagManager />
       {lang === "en" ? <LangSuggest offers={SUGGESTIONS} /> : null}
       <SiteHeader lang={lang} path="/" />
       <main className="mx-auto max-w-6xl px-4">

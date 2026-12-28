@@ -282,7 +282,7 @@ export const es: MarketingDict = {
         ] },
       { p: "Estas empresas procesan los datos solo para prestarnos el servicio. Algunas están fuera de Canadá (sobre todo en Estados Unidos), así que tus datos pueden procesarse allí." },
       { h: "Sin anuncios, sin ventas" },
-      { p: "No mostramos publicidad, no vendemos ni alquilamos datos y no usamos cookies de analítica ni de publicidad. Las únicas cookies son las necesarias para iniciar tu sesión y mantener la tablet conectada." },
+      { p: "No mostramos publicidad y no vendemos ni alquilamos datos. Las páginas públicas de nuestro sitio (inicio, precios, guías y estas páginas legales) cargan Google Tag Manager para medir las visitas, lo que puede instalar cookies de analítica. No lo añadimos a la app de los padres, al tablero de los niños ni a las apps móviles: ahí, las únicas cookies son las necesarias para iniciar tu sesión y mantener la tablet conectada." },
       { h: "Tu control" },
       { p: `Los padres pueden exportar su historial en CSV y borrar todo el hogar (cada hijo, foto y registro) desde Ajustes en cualquier momento.${billing ? " Cancelar una suscripción nunca borra datos; los hogares cancelados e inactivos pueden eliminarse después de 12 meses, con un aviso por correo 30 días antes." : ""}` },
       { h: "Contacto" },

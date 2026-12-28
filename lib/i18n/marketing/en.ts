@@ -281,7 +281,7 @@ export const en: MarketingDict = {
         ] },
       { p: "These companies process data only to provide the service for us. Some of them are outside Canada (mainly in the United States), so your data may be processed there." },
       { h: "No ads, no selling" },
-      { p: "We don't show advertising, we don't sell or rent data, and we don't use analytics or ad cookies. The only cookies are the ones needed to log you in and keep the tablet connected." },
+      { p: "We don't show advertising and we don't sell or rent data. Our public website pages (home, pricing, guides and these legal pages) load Google Tag Manager to measure visits, which may set analytics cookies. We don't add it to the parent app, the kids' board or the mobile apps: there, the only cookies are the ones needed to log you in and keep the tablet connected." },
       { h: "Your control" },
       { p: `Parents can export their history as CSV and delete the whole household (every kid, photo and record) from Settings at any time.${billing ? " Canceling a subscription never deletes data; inactive canceled households may be removed after 12 months, with an email warning 30 days before." : ""}` },
       { h: "Contact" },
